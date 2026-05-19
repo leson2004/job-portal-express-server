@@ -14,6 +14,14 @@ class ErrorResponse extends Error {
     super(message);
     this.statusCode = statusCode;
   }
+
+  // send(res) {
+  //   return res.status(this.statusCode || statusCodes.INTERNAL_SERVER_ERROR).json({
+  //     status: "error",
+  //     statusCode: this.statusCode || statusCodes.INTERNAL_SERVER_ERROR,
+  //     message: this.message || reasonPhrases.INTERNAL_SERVER_ERROR,
+  //   });
+  // }
 }
 
 /**

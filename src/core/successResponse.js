@@ -5,11 +5,12 @@ const reasonPhrases = require("./reasonPhrases");
 
 class SuccessResponse {
   constructor({
+    success,
     message,
     statusCode = statusCodes.OK,
-    reasonPhrasesCode = reasonPhrases.OK,
     metadata = {},
   }) {
+    this.success = true;
     this.message = !message ? reasonPhrasesCode : message;
     this.statusCode = statusCode;
     this.metadata = metadata;
@@ -21,24 +22,19 @@ class SuccessResponse {
 }
 
 class OK extends SuccessResponse {
-  constructor({
-    message,
-    statusCode = statusCodes.OK,
-    reasonPhrasesCode = reasonPhrases.OK,
-    metadata,
-  }) {
-    super({ message, statusCode, reasonPhrasesCode, metadata });
+  constructor({ success, message, statusCode = statusCodes.OK, metadata }) {
+    super({ success, message, statusCode, metadata });
   }
 }
 
 class Created extends SuccessResponse {
   constructor({
+    success,
     message,
     statusCode = statusCodes.CREATED,
-    reasonPhrasesCode = reasonPhrases.CREATED,
     metadata,
   }) {
-    super({ message, statusCode, reasonPhrasesCode, metadata });
+    super({ success, message, statusCode, metadata });
   }
 }
 
