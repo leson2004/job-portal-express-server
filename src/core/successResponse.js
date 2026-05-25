@@ -11,7 +11,7 @@ class SuccessResponse {
     metadata = {},
   }) {
     this.success = true;
-    this.message = !message ? reasonPhrasesCode : message;
+    this.message = !message ? reasonPhrases.OK : message;
     this.statusCode = statusCode;
     this.metadata = metadata;
   }
